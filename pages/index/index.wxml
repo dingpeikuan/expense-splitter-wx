@@ -1,0 +1,113 @@
+<!-- pages/index/index.wxml -->
+<view class="page-transition-container {{pageTransitionClass}}">
+  <scroll-view scroll-y class="scroll-container">
+    <view class="container">
+      <!-- 头部区域 -->
+      <header class="header">
+        <h1 class="header-title">AA计算器</h1>
+        <p class="header-subtitle">轻松计算朋友聚餐、旅行费用分摊</p>
+      </header>
+      
+      <!-- 加载状态 -->
+      <view wx:if="{{isLoading}}" class="loading-container">
+        <view class="loading-spinner"></view>
+        <text class="loading-text">加载中...</text>
+      </view>
+      
+      <!-- 错误提示 -->
+      <view wx:if="{{errorMessage}}" class="error-container">
+        <text class="error-text">{{errorMessage}}</text>
+        <button class="btn btn-primary btn-small" bindtap="refreshData">重试</button>
+      </view>
+      
+      <!-- 参与者管理 -->
+      <view class="section participant-section">
+        <!-- 添加参与者输入框 -->
+        <view class="input-group participant-input-group">
+          <input class="input" placeholder="输入参与人姓名" value="{{participantName}}" bindinput="onParticipantNameInput" />
+          <button class="btn btn-primary" bindtap="addParticipant" disabled="{{!canAddParticipant}}">+</button>
+        </view>
+        <view class="section-title">参与者列表</view>
+        <view class="participants-list">
+          <!-- 参与者列表 -->
+          <view wx:for="{{participants}}" wx:key="id" class="participant-item">
+            <view class="participant-name">{{item.name}}</view>
+            <button class="btn btn-danger btn-small" bindtap="removeParticipant" data-id="{{item.id}}">删除</button>
+          </view>
+          <!-- 无参与者提示 -->
+          <view wx:if="{{participants.length === 0}}" class="no-participants">
+            <text>暂无参与者，请添加</text>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 轮次和费用管理 -->
+      <view class="section expense-section">
+        <view class="round-controls">
+          <picker bindchange="onRoundChange" value="{{currentRoundIndex}}" range="{{rounds}}" range-key="name">
+            <view class="round-selector">
+              {{rounds[currentRoundIndex] ? rounds[currentRoundIndex].name : '第1轮'}}
+            </view>
+          </picker>
+
+          <view class="round-actions">
+            <button class="btn btn-primary btn-small" bindtap="addRound">添加轮次</button>
+            <button class="btn btn-danger btn-small" bindtap="deleteCurrentRound">删除轮次</button>
+            <button class="btn btn-warning btn-small" bindtap="resetRoundData">重置轮次</button>
+          </view>
+
+          <!-- 费用表格 - 使用flex布局 -->
+          <view class="flex-table">
+            <!-- 表头 - 三列布局 -->
+            <view class="table-header">
+              <view class="table-cell">支付人</view>
+              <view class="table-cell">金额</view>
+              <view class="table-cell">操作</view>
+            </view>
+            
+            <!-- 费用列表 - 三列布局 -->
+            <view wx:for="{{expenses}}" wx:key="id" class="table-row expense-item">
+              <view class="table-cell">{{item.payerName}}</view>
+              <view class="table-cell amount-cell">¥{{item.formattedAmount}}</view>
+              <view class="table-cell">
+                <button class="btn btn-danger btn-small" bindtap="deleteExpense" data-id="{{item.id}}">
+                  x
+                </button>
+              </view>
+            </view>
+
+            <!-- 费用输入行 - 三列布局 -->
+            <view class="table-row">
+              <view class="table-cell">
+                <picker bindchange="onPayerChange" value="{{selectedPayerIndex}}" range="{{participants}}" range-key="name">
+                  <view class="table-picker">{{selectedPayerName || '请选择'}}</view>
+                </picker>
+              </view>
+              <view class="table-cell">
+                <input class="table-input" placeholder="输入金额" type="digit" value="{{expenseAmount}}" bindinput="onExpenseAmountInput" />
+              </view>
+              <view class="table-cell">
+                <button class="btn btn-success btn-small" bindtap="addExpense" disabled="{{expenseAmount === '' || expenseAmount === null || expenseAmount === undefined || !selectedPayerName}}">
+                  +
+                </button>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <!-- 操作按钮 -->
+      <view class="section action-section">
+        <view class="round-actions">
+          <button class="btn btn-success btn-small" bindtap="startCalculation" disabled="{{!canCalculate}}">
+            计算
+          </button>
+          <button class="btn btn-danger btn-small" bindtap="reset">重置</button>
+          <button class="btn btn-primary btn-small" bindtap="takeScreenshot">
+            <text class="screenshot-icon">📷</text>保存
+          </button>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

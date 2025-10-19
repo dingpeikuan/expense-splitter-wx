@@ -1,0 +1,107 @@
+<!-- pages/result/result.wxml -->
+<view class="container">
+    <!-- 加载状态 -->
+    <view wx:if="{{isLoading}}" class="loading-container">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">计算中...</text>
+    </view>
+
+    <!-- 错误提示 -->
+    <view wx:if="{{errorMessage}}" class="error-container">
+      <text class="error-text">{{errorMessage}}</text>
+      <button class="btn btn-primary btn-small" bindtap="calculateResult">重试</button>
+    </view>
+
+    <view class="header">
+      <text class="title">费用分摊结果</text>
+    </view>
+
+    <!-- 汇总信息 -->
+    <view class="card">
+      <view class="summary-row">
+        <text class="summary-label">总金额</text>
+        <text class="summary-value">¥{{totalAmount}}</text>
+      </view>
+      <view class="summary-row">
+        <text class="summary-label">参与人数</text>
+        <text class="summary-value">{{participants.length}} 人</text>
+      </view>
+    </view>
+
+    <!-- 收支明细 -->
+    <view class="card">
+      <view class="section-header" bindtap="toggleDetails">
+        <text class="section-title">收支明细</text>
+        <text class="toggle-icon">{{showDetails ? '▼' : '▶'}}</text>
+      </view>
+      <view class="balance-section" wx:if="{{showDetails}}">
+        <view class="balance-item" wx:for="{{balanceList}}" wx:key="name">
+          <text class="participant-name">{{item.name}}</text>
+          <text class="balance-amount {{item.balance >= 0 ? 'positive' : 'negative'}}">
+            {{item.balance >= 0 ? '+' : ''}}¥{{item.balance}}
+          </text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 轮次结果 -->
+    <view class="card" wx:if="{{roundResults.length > 0}}">
+      <text class="section-title">轮次结果详情</text>
+      <view class="round-results-list">
+        <view class="round-item" wx:for="{{roundResults}}" wx:key="id">
+          <view class="round-header">
+            <text class="round-name">轮次 {{index + 1}}: {{item.name || '默认轮次'}}</text>
+            <text class="round-total">总金额: ¥{{item.totalExpense}}</text>
+          </view>
+          
+          <!-- 该轮次的参与者余额 -->
+          <view class="round-participants">
+            <text class="round-subtitle">参与者余额</text>
+            <view class="balance-item" wx:for="{{item.participants}}" wx:for-item="participant" wx:for-index="participantIndex" wx:key="id">
+              <text class="participant-name">{{participant.name}}</text>
+              <text class="balance-amount {{participant.balance >= 0 ? 'positive' : 'negative'}}">
+                {{participant.balance >= 0 ? '+' : ''}}¥{{participant.balance}}
+              </text>
+            </view>
+          </view>
+          
+          <!-- 该轮次的转账建议 -->
+          <view class="round-transfers">
+            <text class="round-subtitle">轮次内转账</text>
+            <view wx:if="{{item.transfers.length === 0}}" class="no-transfer">
+              <text class="no-transfer-text">无需转账</text>
+            </view>
+            <view class="transfer-item" wx:for="{{item.transfers}}" wx:for-item="transfer" wx:for-index="transferIndex" wx:key="*this">
+              <text class="transfer-text">{{transfer.from}} → {{transfer.to}}：¥{{transfer.amount}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 汇总转账建议 -->
+    <view class="card">
+      <text class="section-title">汇总转账建议</text>
+      <view class="transfer-list">
+        <view wx:if="{{transferList.length === 0}}" class="no-transfer">
+          <text class="no-transfer-text">无需转账</text>
+        </view>
+        <view class="transfer-item" wx:for="{{transferList}}" wx:key="index">
+          <text class="transfer-text">{{item.from}} → {{item.to}}：¥{{item.amount}}</text>
+          <text class="transfer-round" wx:if="{{item.roundNumber}}">(轮次 {{item.roundNumber}})</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-section">
+      <view class="round-actions">
+        <button class="btn btn-secondary btn-small" bindtap="back">返回修改</button>
+        <button class="btn btn-primary btn-small" bindtap="saveImage">保存图片</button>
+        <button class="btn btn-success btn-small" bindtap="newRound">重新计算</button>
+      </view>
+    </view>
+
+    <!-- 隐藏的canvas用于生成图片 -->
+    <canvas canvas-id="shareCanvas" style="position: absolute; left: -9999px; width: {{canvasWidth}}px; height: {{canvasHeight}}px;"></canvas>
+</view>

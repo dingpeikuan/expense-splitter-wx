@@ -1,0 +1,165 @@
+/* 响应式样式 - responsive.wxss */
+
+/* 响应式设计优化 */
+@media screen and (max-width: 320px) {
+  /* 小屏幕适配 */
+  .round-section,
+  .participant-section,
+  .expense-section {
+    margin-bottom: 20rpx;
+  }
+  
+  .section-header {
+    margin-bottom: 15rpx;
+  }
+  
+  .round-actions {
+    flex-direction: column;
+    gap: 10rpx;
+  }
+  
+  .round-actions .btn {
+    width: 100%;
+    margin-bottom: 0;
+  }
+  
+  .participant-input,
+  .expense-input {
+    flex-direction: column;
+    gap: 10rpx;
+  }
+  
+  .participant-input .input,
+  .expense-input .input {
+    width: 100%;
+  }
+  
+  .participant-input .btn,
+  .expense-input .btn {
+    width: 100%;
+  }
+  
+  .participant-item,
+  .expense-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10rpx;
+  }
+  
+  .participant-actions,
+  .expense-item .btn {
+    align-self: flex-end;
+  }
+  
+  .participant-name,
+  .expense-description {
+    max-width: 150rpx;
+  }
+}
+
+@media screen and (min-width: 375px) and (max-width: 414px) {
+  /* 中等屏幕优化 */
+  .round-actions {
+    gap: 15rpx;
+  }
+  
+  .participant-input,
+  .expense-input {
+    gap: 15rpx;
+  }
+  
+  .participant-input .input {
+    flex: 2;
+  }
+  
+  .participant-input .btn {
+    flex: 1;
+  }
+  
+  .expense-input .input {
+    flex: 1;
+  }
+  
+  .expense-input .picker {
+    flex: 1;
+  }
+  
+  .expense-input .btn {
+    flex: 1;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  /* 平板适配 */
+  .round-section,
+  .participant-section,
+  .expense-section {
+    margin-bottom: 30rpx;
+  }
+  
+  .section-header {
+    margin-bottom: 25rpx;
+  }
+  
+  .round-actions {
+    gap: 20rpx;
+  }
+  
+  .participant-input,
+  .expense-input {
+    gap: 20rpx;
+  }
+  
+  .participant-item,
+  .expense-item {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .participant-info,
+  .expense-info {
+    flex: 1;
+  }
+  
+  .participant-actions {
+    flex-shrink: 0;
+  }
+  
+  .participant-name,
+  .expense-description {
+    max-width: 300rpx;
+  }
+}
+
+/* 横屏适配 */
+@media screen and (orientation: landscape) {
+  .container {
+    padding: 15rpx;
+  }
+  
+  .round-section,
+  .participant-section,
+  .expense-section {
+    margin-bottom: 15rpx;
+  }
+  
+  .action-section {
+    margin-top: 30rpx;
+  }
+  
+  /* 横屏时使用网格布局 */
+  .main-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20rpx;
+  }
+  
+  .round-section {
+    grid-column: 1 / -1;
+  }
+  
+  .participant-section,
+  .expense-section {
+    margin-bottom: 0;
+  }
+}

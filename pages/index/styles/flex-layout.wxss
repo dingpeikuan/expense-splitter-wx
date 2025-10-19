@@ -1,0 +1,45 @@
+/* 弹性布局样式 - flex-layout.wxss */
+
+/* 弹性布局优化 */
+.participant-input,
+.expense-input {
+  display: flex;
+  gap: 10rpx;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.participant-item,
+.expense-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.participant-item:last-child,
+.expense-item:last-child {
+  border-bottom: none;
+}
+
+.participant-info,
+.expense-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5rpx;
+}
+
+.participant-actions {
+  display: flex;
+  gap: 10rpx;
+}
+
+/* 文本溢出处理 */
+.participant-name,
+.expense-description {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200rpx;
+}

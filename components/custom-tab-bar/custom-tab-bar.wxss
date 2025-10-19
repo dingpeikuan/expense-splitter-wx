@@ -1,0 +1,61 @@
+/* components/custom-tab-bar/custom-tab-bar.wxss */
+.custom-tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100rpx;
+  background: #ffffff;
+  border-top: 1rpx solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 999;
+}
+
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100rpx;
+  padding: 10rpx 0;
+  transition: all 0.3s ease;
+  flex: 1;
+}
+
+.tab-item.active {
+  transform: translateY(-10rpx);
+}
+
+.tab-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 6rpx;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active .tab-icon {
+  transform: scale(1.2);
+}
+
+.tab-text {
+  font-size: 20rpx;
+  color: #999999;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active .tab-text {
+  color: #1890ff;
+  font-weight: bold;
+  font-size: 22rpx;
+}
+
+.tab-transition {
+  transition: all 0.3s ease;
+}
+
+.tab-transition-active {
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}

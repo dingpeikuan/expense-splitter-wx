@@ -1,0 +1,240 @@
+/* 组件样式 - components.wxss */
+
+/* 参与者输入组 - WeUI风格 */
+.participant-input-group {
+  display: flex;
+  gap: 15rpx;
+  align-items: center;
+  padding: 0 10rpx;
+}
+
+.participant-input-group .input {
+  flex: 1;
+  height: 84rpx;
+  border: 2rpx solid #d9d9d9;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  background-color: #ffffff;
+}
+
+.participant-input-group .input:focus {
+  border-color: #07c160;
+  outline: none;
+}
+
+.participant-input-group .btn {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 8rpx;
+  line-height: 80rpx;
+  font-size: 36rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  margin: 0;
+  background-color: #07c160;
+  color: white;
+  border: none;
+}
+
+.participant-input-group .btn:active {
+  background-color: #06ad56;
+}
+
+.participant-input-group .btn:disabled {
+  background-color: #f1f1f1;
+  color: #999999;
+}
+
+/* 轮次控制 - WeUI风格 */
+.round-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+  padding: 0 10rpx;
+}
+
+.round-selector {
+  width: 100%;
+  height: 84rpx;
+  border: 2rpx solid #d9d9d9;
+  border-radius: 8rpx;
+  padding: 0 20rpx;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #333333;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  max-width: 100%;
+  position: relative;
+}
+
+.round-selector::after {
+  content: '▼';
+  position: absolute;
+  right: 30rpx;
+  font-size: 20rpx;
+  color: #999999;
+}
+
+.round-selector:active {
+  background-color: #f5f5f5;
+}
+
+/* 费用项样式 - WeUI风格 */
+.expense-item {
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.expense-item:active {
+  background-color: #f5f5f5;
+}
+
+/* 表格输入框样式 - 适应列宽比例 */
+.table-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 48rpx;
+  padding: 0 15rpx;
+  border: none;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  color: #333;
+  text-align: center;
+  outline: none;
+}
+
+.table-input:focus {
+  border-color: #07c160;
+}
+
+/* 金额列的输入框 */
+.table-cell:nth-child(2) .table-input {
+  text-align: right;
+  font-weight: 500;
+}
+
+/* 支付人列的picker组件样式 */
+.table-cell:nth-child(1) picker {
+  width: 100%;
+  min-width: 0;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+}
+
+/* 表格选择器样式 */
+.table-picker {
+  width: 100%;
+  min-width: 0;
+  height: 48rpx;
+  line-height: 48rpx;
+  padding: 0 15rpx;
+  border: none;
+  border-radius: 4rpx;
+  font-size: 24rpx;
+  box-sizing: border-box;
+  background-color: #fff;
+  color: #666;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-cell:nth-child(1) .table-picker:active {
+  background-color: #f5f5f5;
+}
+
+/* 金额显示样式 */
+.amount-cell {
+  font-weight: bold;
+  color: #07c160;
+  font-size: 28rpx;
+  text-align: right;
+  justify-content: flex-end;
+}
+
+/* 截图图标样式 */
+.screenshot-icon {
+  margin-right: 4rpx;
+  font-size: 18rpx;
+}
+
+/* 截图图标样式 */
+.screenshot-icon {
+  margin-right: 4rpx;
+  font-size: 18rpx;
+}
+
+/* 加载状态样式 - WeUI风格 */
+.loading-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  padding: 32rpx;
+  border-radius: 8rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-spinner {
+  width: 44rpx;
+  height: 44rpx;
+  border: 3rpx solid #f0f0f0;
+  border-top: 3rpx solid #07c160;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16rpx;
+}
+
+.loading-text {
+  font-size: 24rpx;
+  color: #666666;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* 错误提示样式 - WeUI风格 */
+.error-container {
+  background: #fef2f2;
+  border: 1rpx solid #ffccc7;
+  border-radius: 8rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  text-align: center;
+}
+
+.error-text {
+  font-size: 24rpx;
+  color: #f5222d;
+  margin-bottom: 16rpx;
+  display: block;
+}

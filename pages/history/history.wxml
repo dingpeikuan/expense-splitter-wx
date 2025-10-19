@@ -1,0 +1,57 @@
+<!-- pages/history/history.wxml -->
+<view class="page-transition-container {{pageTransitionClass}}">
+  <view class="container">
+    <!-- 加载状态 -->
+    <view wx:if="{{isLoading}}" class="loading-container">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 错误提示 -->
+    <view wx:if="{{errorMessage}}" class="error-container">
+      <text class="error-text">{{errorMessage}}</text>
+      <button class="btn btn-primary btn-small" bindtap="loadHistory">重试</button>
+    </view>
+
+    <view class="header">
+      <text class="title">历史记录</text>
+    </view>
+    
+    <block wx:if="{{rounds.length > 0}}">
+      <view wx:for="{{rounds}}" wx:key="id" class="history-card">
+        <view class="history-header">
+          <text class="history-name">{{item.name}}</text>
+          <text class="history-date">{{item.formattedDate}}</text>
+        </view>
+        
+        <view class="history-stats">
+          <view class="stat-row">
+            <text class="stat-label">总金额</text>
+            <text class="stat-value">¥{{item.totalAmount.toFixed(2)}}</text>
+          </view>
+          <view class="stat-row">
+            <text class="stat-label">人均费用</text>
+            <text class="stat-value">¥{{item.averageAmount.toFixed(2)}}</text>
+          </view>
+          <view class="stat-row">
+            <text class="stat-label">参与人数</text>
+            <text class="stat-value">{{item.balanceList.length}} 人</text>
+          </view>
+        </view>
+        
+        <view class="history-actions">
+          <button class="btn btn-secondary" bindtap="viewDetail" data-id="{{item.id}}">查看详情</button>
+        </view>
+      </view>
+    </block>
+    
+    <view wx:else class="empty-state">
+      <text class="empty-text">暂无历史记录</text>
+      <text class="empty-hint">完成当前轮次的计算后，记录将自动保存到历史</text>
+    </view>
+
+    <view class="action-section" wx:if="{{rounds.length > 0}}">
+      <button class="btn btn-danger" bindtap="clearHistory">清空历史记录</button>
+    </view>
+  </view>
+</view>

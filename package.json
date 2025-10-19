@@ -1,0 +1,15 @@
+{
+  "name": "expense-splitter-wx",
+  "version": "1.0.0",
+  "description": "微信小程序 - 多轮次费用分摊工具",
+  "main": "app.js",
+  "scripts": {
+    "dev": "微信开发者工具",
+    "build": "微信开发者工具"
+  },
+  "keywords": ["微信小程序", "费用分摊", "AA制"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,1 @@
+module.exports = require('../components/custom-tab-bar/custom-tab-bar')
